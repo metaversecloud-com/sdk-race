@@ -43,13 +43,15 @@ export const finishLineEntered = async ({
 
     if (newHighScore !== highScore) {
       promises.push(
-        world.triggerActivity({ type: WorldActivityType.GAME_HIGH_SCORE, assetId }).catch((error: any) =>
+        world.triggerActivity({ type: WorldActivityType.GAME_HIGH_SCORE, assetId }).catch((error: any) => {
+          // 409 "Activity already set": a recent high score already set it. Expected, nothing to log.
+          if (error?.status === 409) return;
           errorHandler({
             error,
             functionName: "finishLineEntered",
             message: "Error triggering world activity",
-          }),
-        ),
+          });
+        }),
       );
     }
 
@@ -223,6 +225,6 @@ export const finishLineEntered = async ({
 
     return;
   } catch (error) {
-    return new Error(error as string);
+    return new Error(error as string, { cause: error });
   }
 };

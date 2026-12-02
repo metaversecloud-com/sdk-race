@@ -10,7 +10,7 @@ export const handleGetLeaderboard = async (req: Request, res: Response) => {
     await world.fetchDataObject();
     const sceneData = world.dataObject?.[sceneDropId];
 
-    const { leaderboardArray, highScore } = await formatLeaderboard(sceneData.leaderboard, profileId);
+    const { leaderboardArray, highScore } = await formatLeaderboard(sceneData?.leaderboard, profileId);
 
     return res.json({ success: true, leaderboard: leaderboardArray, highScore });
   } catch (error) {

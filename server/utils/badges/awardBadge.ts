@@ -43,6 +43,6 @@ export const awardBadge = async ({ credentials, visitor, visitorInventory, badge
 
     return { success: true };
   } catch (error) {
-    return new Error(error as string);
+    return new Error(error as string, { cause: error });
   }
 };
