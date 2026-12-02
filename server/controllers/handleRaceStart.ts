@@ -28,13 +28,15 @@ export const handleRaceStart = async (req: Request, res: Response) => {
     }
 
     const world = (World as any).create(urlSlug, { credentials });
-    world.triggerActivity({ type: WorldActivityType.GAME_ON, assetId }).catch((error: any) =>
+    world.triggerActivity({ type: WorldActivityType.GAME_ON, assetId }).catch((error: any) => {
+      // 409 "Activity already set": another race in this world already set it. Expected, nothing to log.
+      if (error?.status === 409) return;
       errorHandler({
         error,
         functionName: "handleRaceStart",
         message: "Error triggering world activity",
-      }),
-    );
+      });
+    });
 
     // move visitor to start line asset
     const startCheckpoint = (

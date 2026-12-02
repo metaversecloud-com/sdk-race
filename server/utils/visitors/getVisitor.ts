@@ -60,6 +60,6 @@ export const getVisitor = async (credentials: Credentials, shouldGetVisitorDetai
 
     return { visitor, visitorProgress: visitor.dataObject?.[`${urlSlug}-${sceneDropId}`], visitorInventory };
   } catch (error) {
-    throw new Error(error as string);
+    throw new Error(error as string, { cause: error });
   }
 };

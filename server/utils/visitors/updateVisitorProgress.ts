@@ -36,6 +36,6 @@ export const updateVisitorProgress = async ({
 
     return { success: true };
   } catch (error) {
-    return new Error(error as string);
+    return new Error(error as string, { cause: error });
   }
 };

@@ -1,5 +1,6 @@
 import { Ecosystem } from "./topiaInit.js";
 import { Credentials } from "../../shared/types/index.js";
+import { describeError } from "./errorHandler.js";
 
 // Cache duration: 6 hours in milliseconds
 const CACHE_DURATION_MS = 6 * 60 * 60 * 1000;
@@ -39,7 +40,7 @@ export const getCachedInventoryItems = async ({ credentials, forceRefresh = fals
     return inventoryCache.items;
   } catch (error) {
     if (inventoryCache !== null) {
-      console.warn("Failed to fetch fresh inventory, using stale cache", error);
+      console.warn(JSON.stringify({ message: "Failed to fetch fresh inventory, using stale cache", failure: describeError(error) }));
       return inventoryCache.items;
     }
     throw error;
